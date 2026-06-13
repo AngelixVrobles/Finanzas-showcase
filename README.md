@@ -50,7 +50,15 @@ Diseño y desarrollo **full-stack de la app de escritorio**: frontend en React, 
 
 ## 📸 Capturas
 
-> _Capturas de la aplicación (sanitizadas, sin cifras reales) — pendientes de agregar._
+> _Capturas reales de la aplicación con **datos de demostración** (fixtures), no cifras reales. La marca mostrada es genérica._
+
+| Dashboard patrimonial | Portafolio de inversiones |
+|:---:|:---:|
+| ![Dashboard](screenshots/dashboard.png) | ![Portafolio](screenshots/portafolio.png) |
+
+| Fincas / operaciones agrícolas | Bienes raíces |
+|:---:|:---:|
+| ![Fincas](screenshots/fincas.png) | ![Inmuebles](screenshots/inmuebles.png) |
 
 ---
 

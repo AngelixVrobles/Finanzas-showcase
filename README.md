@@ -68,6 +68,4 @@ El código fuente es **privado** por tratarse de una aplicación financiera pers
 
 ### 📬 Contacto
 
-**Angelix Vásquez** · Angelixvrobles1234@outlook.com · [LinkedIn](https://linkedin.com/in/TU-USUARIO)
-
-<!-- 👆 Actualiza el enlace de LinkedIn -->
+**Angelix Vásquez** · Angelixvrobles1234@outlook.com · [GitHub](https://github.com/AngelixVrobles)

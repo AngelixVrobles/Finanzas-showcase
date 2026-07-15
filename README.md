@@ -13,11 +13,11 @@
 
 ---
 
-## 📌 Qué es
+## Qué es
 
 VAULT es un "centro de comando financiero" de escritorio (Windows / macOS / Linux) que reúne todo el patrimonio en un solo lugar: portafolio de inversiones, certificados, bonos, deudas, inmuebles, fincas/operaciones agrícolas y flujo de caja, con alertas y notificaciones nativas. Los datos viven **localmente** (SQLite) en la máquina del usuario — privado por diseño.
 
-## ✨ Funcionalidades
+## Funcionalidades
 
 - **Dashboard** patrimonial consolidado.
 - **Portafolio** de inversiones con detalle por posición (EE.UU. y RD).
@@ -27,7 +27,7 @@ VAULT es un "centro de comando financiero" de escritorio (Windows / macOS / Linu
 - **Motor de alertas** + notificaciones nativas del sistema operativo.
 - **Multi-moneda** y persistencia local con migraciones versionadas.
 
-## 🛠️ Stack tecnológico
+## Stack tecnológico
 
 | Capa | Tecnologías |
 |------|-------------|
@@ -37,18 +37,18 @@ VAULT es un "centro de comando financiero" de escritorio (Windows / macOS / Linu
 | Base de datos | SQLite local (`rusqlite`, bundled) con migraciones idempotentes |
 | Documentos / datos | exceljs, pdfjs-dist, tesseract.js (OCR) |
 
-## 👤 Mi rol
+## Mi rol
 
 Diseño y desarrollo **full-stack de la app de escritorio**: frontend en React, backend nativo en Rust, modelo de datos en SQLite con migraciones, motor de alertas/notificaciones y empaquetado multiplataforma con Tauri.
 
-## 💡 Retos y aprendizajes
+## Retos y aprendizajes
 
 - **Arquitectura híbrida React + Rust** con comandos Tauri tipados y *fallback* a `localStorage` para desarrollo en navegador.
 - **Persistencia local versionada**: migraciones idempotentes en SQLite y datos demo sembrados al primer arranque.
 - **Privacidad por diseño**: toda la información financiera permanece en el dispositivo del usuario, sin servidor.
 - **OCR e import de documentos** (Excel/PDF) para cargar datos financieros.
 
-## 📸 Capturas
+## Capturas
 
 > _Capturas reales de la aplicación con **datos de demostración** (fixtures), no cifras reales. La marca mostrada es genérica._
 
@@ -62,10 +62,10 @@ Diseño y desarrollo **full-stack de la app de escritorio**: frontend en React, 
 
 ---
 
-### 🔒 Sobre el código fuente
+### Sobre el código fuente
 
 El código fuente es **privado** por tratarse de una aplicación financiera personal/propietaria. Disponible para revisión en entrevista o con acceso de solo lectura bajo solicitud.
 
-### 📬 Contacto
+### Contacto
 
 **Angelix Vásquez** · Angelixvrobles1234@outlook.com · [GitHub](https://github.com/AngelixVrobles)

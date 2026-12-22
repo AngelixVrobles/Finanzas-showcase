@@ -1,22 +1,8 @@
-# VAULT — Financial Command Center
+<picture><source media="(max-width: 999px)" srcset="screenshots/portada-movil.svg"><img src="screenshots/portada.svg" width="100%" alt="VAULT. Una app de macOS que responde cuánto tiene hoy un cliente entre acciones, certificados, inmuebles y fincas. Cifrada y sin servidor. Hecho con Tauri, React, Rust, TypeScript, SQLCipher y Tailwind. En la imagen, la app pasa de las fincas a los inmuebles y termina en el portafolio, con el valor y la ganancia de cada posición."></picture>
 
-> Aplicación de **escritorio para macOS** que reúne el patrimonio completo de un cliente —inversiones en EE.UU. y en República Dominicana, certificados, bonos, cuentas bancarias, deudas, inmuebles, fincas y flujo de caja— **cifrado en su propia máquina y sin servidor**.
+Aplicación de escritorio para macOS que reúne el patrimonio completo de un cliente: inversiones en EE.UU. y en República Dominicana, certificados, bonos, cuentas bancarias, deudas, inmuebles, fincas y flujo de caja. Todo queda **cifrado en su propia máquina, sin servidor**.
 
-![Tauri](https://img.shields.io/badge/Tauri%202-24C8DB?logo=tauri&logoColor=white)
-![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)
-![React](https://img.shields.io/badge/React%2019-61DAFB?logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![SQLCipher](https://img.shields.io/badge/SQLCipher-cifrado-003B57?logo=sqlite&logoColor=white)
-![Tailwind](https://img.shields.io/badge/Tailwind%20v4-06B6D4?logo=tailwindcss&logoColor=white)
-![macOS](https://img.shields.io/badge/macOS-universal-000000?logo=apple&logoColor=white)
-![Pruebas](https://img.shields.io/badge/pruebas-287%20en%20Rust-2EAD33)
-![Estado](https://img.shields.io/badge/estado-en%20producción-success)
-
-![Portada](screenshots/hero.png)
-
-**Estado:** en producción para un cliente · **Código:** privado (ver [Sobre el código fuente](#sobre-el-código-fuente))
-
----
+En producción para un cliente, con 287 pruebas en Rust. El código es privado: ver [Sobre el código fuente](#sobre-el-código-fuente).
 
 ## El problema
 

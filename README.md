@@ -1,151 +1,115 @@
-<picture><source media="(max-width: 999px)" srcset="screenshots/portada-movil.svg"><img src="screenshots/portada.svg" width="100%" alt="VAULT. Una app de macOS que responde cuánto tiene hoy un cliente entre acciones, certificados, inmuebles y fincas. Cifrada y sin servidor. Hecho con Tauri, React, Rust, TypeScript, SQLCipher y Tailwind. En la imagen, la app pasa de las fincas a los inmuebles y termina en el portafolio, con el valor y la ganancia de cada posición."></picture>
+<picture><source media="(max-width: 999px)" srcset="screenshots/portada-movil.svg"><img src="screenshots/portada.svg" width="100%" alt="VAULT. Una app de macOS que responde cuánto tiene hoy un cliente entre acciones, certificados, inmuebles y fincas. Cifrada y sin servidor. Hecho con Tauri, React, Rust, TypeScript, SQLCipher y Tailwind. En la imagen, la app pasa del panel al portafolio y termina en las fincas, con la producción de arroz, cacao y coco y los precios del mercado."></picture>
 
-Aplicación de escritorio para macOS que reúne el patrimonio completo de un cliente: inversiones en EE.UU. y en República Dominicana, certificados, bonos, cuentas bancarias, deudas, inmuebles, fincas y flujo de caja. Todo queda **cifrado en su propia máquina, sin servidor**.
+Un patrimonio suele estar repartido: acciones en EE.UU. y en República Dominicana, certificados, cuentas en cuatro bancos, deudas, terrenos, casas y fincas. VAULT lo junta en la computadora de su dueño y funciona sin internet.
 
-En producción para un cliente, con 287 pruebas en Rust. El código es privado: ver [Sobre el código fuente](#sobre-el-código-fuente).
+Está en producción para un cliente y su [código es privado](#mi-parte-y-el-código). Lo que se ve aquí es la app real con datos inventados.
 
-## El problema
+## Un recorrido por la app
 
-El patrimonio del cliente vivía repartido: una corredora en EE.UU., otra en República Dominicana, cuentas en cuatro bancos dominicanos, certificados financieros, bonos, inmuebles con sus títulos escaneados y fincas en operación. Cada fuente habla en su propio formato —un PDF, una foto, un portal web— y responder algo tan simple como *"¿cuánto tengo hoy y cómo voy frente al S&P 500?"* significaba consolidar a mano.
+### Cuánto tiene hoy, sin sumar a mano
 
-Además, es de la información más sensible que existe. No podía vivir en un servidor de terceros ni en una hoja de cálculo sin protección. De ahí salieron los requisitos: **un solo lugar, que funcione sin internet y que siga cifrado aunque alguien se lleve el disco**.
+El panel lo suma todo en pesos o en dólares, le resta las deudas y compara el rendimiento con el del S&P 500.
 
-## Cómo está armado
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-patrimonio-movil.svg"><img src="screenshots/escena-patrimonio.svg" width="100%" alt="El patrimonio neto de la demo, US$12,896,089, con lo invertido en EE.UU., en República Dominicana, en renta fija y en efectivo. Debajo, el rendimiento de tres meses contra el S&amp;P 500 y el reparto entre terrenos, propiedades, fincas y acciones."></picture>
 
-```mermaid
-flowchart LR
-    subgraph UI["Interfaz · React 19"]
-        Pages["15 pantallas: Dashboard, Portafolio,<br/>Certificados, Deudas, Inmuebles, Fincas…"]
-        OCR["OCR local<br/>tesseract.js · pdf.js"]
-    end
+### El estado de cuenta entra solo
 
-    subgraph Core["Núcleo · Rust + Tauri 2"]
-        Cmd["102 comandos tipados"]
-        Parsers["Lectores de documentos<br/>4 bancos de RD + órdenes de Parval"]
-        Sched["Planificador tokio<br/>cada 5 min"]
-        Alerts["Motor de alertas"]
-        Crypto["AES-256-GCM · HKDF · Argon2id"]
-    end
+Se arrastra el PDF del banco, o una foto. La app lo lee sin mandarlo a ningún servicio, reconoce de qué banco es y deja los movimientos listos para revisar. Importar dos veces el mismo documento no duplica nada.
 
-    subgraph Disk["Disco del cliente"]
-        DB[("vault.db<br/>SQLCipher")]
-        Att[("Adjuntos<br/>AES-256-GCM")]
-        VLT[("Respaldo .vlt<br/>frase de paso")]
-    end
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-importar-movil.svg"><img src="screenshots/escena-importar.svg" width="100%" alt="A la izquierda, un estado de cuenta en PDF con doce movimientos. A la derecha, la ventana de la app que ya los leyó: fecha, tipo y monto de cada uno, listos para confirmar."></picture>
 
-    KC[["Llavero de macOS<br/>clave maestra"]]
-    Finnhub(("Finnhub<br/>cotizaciones EE.UU."))
-    Notif["Notificación nativa"]
+### Lo que no cotiza en bolsa también cuenta
 
-    Pages --> Cmd
-    OCR --> Parsers --> Cmd
-    Cmd --> DB
-    Cmd --> Att
-    Sched --> Finnhub
-    Sched --> DB
-    Sched --> Alerts --> Notif
-    KC --> Crypto
-    Crypto --> DB
-    Crypto --> Att
-    Crypto --> VLT
-```
+Cada solar, casa, local y finca tiene su ficha: lo que costó, lo que vale hoy, la renta, la próxima cosecha y sus documentos escaneados.
 
-La interfaz es React dentro del webview del sistema. Todo lo que toca datos, criptografía o red vive en Rust, detrás de **102 comandos de Tauri tipados**: la interfaz nunca abre la base de datos ni maneja la clave maestra.
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-bienes-movil.svg"><img src="screenshots/escena-bienes.svg" width="100%" alt="Fichas de un solar frente al mar, un local alquilado, una villa y la producción de las fincas de arroz, cacao y coco, cada una con su valor o su cosecha."></picture>
+
+### Qué dinero entra en los próximos doce meses
+
+Los cupones, los dividendos, las rentas y los vencimientos caen en el mismo calendario, así que se ve con tiempo qué mes viene flojo.
+
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-entradas-movil.svg"><img src="screenshots/escena-entradas.svg" width="100%" alt="Gráfico de barras con lo que entra cada mes durante el próximo año, separado en cupones, dividendos, rentas y vencimientos."></picture>
+
+### En claro y en oscuro
+
+Cada pantalla existe en los dos temas y en las dos monedas. También avisa con una notificación de macOS cuando un precio cruza el límite que se le puso, y exporta todo a Excel.
+
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-temas-movil.svg"><img src="screenshots/escena-temas.svg" width="100%" alt="La pantalla del portafolio partida por la mitad: a la izquierda con el tema claro, marfil y dorado, y a la derecha con el oscuro."></picture>
+
+## Cómo protege los datos
+
+Un patrimonio completo no podía vivir en el servidor de un tercero ni en una hoja de cálculo. La app está pensada para que los datos sigan cifrados aunque alguien se lleve el disco.
+
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-cifrado-movil.svg"><img src="screenshots/escena-cifrado.svg" width="100%" alt="Todo ocurre dentro del Mac del cliente. La interfaz en React le pide las cosas al núcleo en Rust, que toma la clave maestra del Llavero de macOS y con ella abre la base de datos y los adjuntos, ambos cifrados. El respaldo portátil va cifrado con una frase de paso. De fuera solo llegan los precios de Finnhub y la tasa de cambio."></picture>
+
+La interfaz habla con el núcleo a través de 102 comandos tipados. El núcleo toma la clave del Llavero, deriva de ella una subclave para los adjuntos y nunca la entrega.
 
 ## Decisiones técnicas
 
-Escritas como decisiones, con su coste cuando lo tienen.
+<details>
+<summary><b>La clave maestra vive en el Llavero de macOS</b></summary>
+<br>
 
-### Una clave maestra, guardada en el Llavero del sistema
+Cada instalación genera una sola vez una clave de 32 bytes con el generador aleatorio del sistema. macOS la protege con la cuenta del usuario, solo deja leerla a esta app y la sincroniza con el Llavero de iCloud. Para el resto de usos se derivan subclaves con HKDF-SHA256, así que cambiar un algoritmo no obliga a tocar los demás.
 
-Cada instalación genera una sola vez una clave maestra de 32 bytes con el generador aleatorio del sistema y la guarda en el **Llavero de macOS**. El sistema operativo resuelve lo difícil: la protege con la cuenta del usuario, solo deja leerla a esta app y la sincroniza con el Llavero de iCloud.
+El coste es que ese almacén es propio de Apple: llevar la app a Windows o Linux exige escribir su equivalente.
+</details>
 
-La base de datos se abre con esa clave. Para el resto se derivan **subclaves por uso** con HKDF-SHA256 —la de los adjuntos, por ejemplo—, de modo que cambiar el algoritmo de un dominio se resuelve versionando su derivación sin tocar los demás.
+<details>
+<summary><b>AES-256-GCM en lugar de ChaCha20-Poly1305</b></summary>
+<br>
 
-*Coste:* el almacén de la clave es propio de macOS. Llevar la app a Windows o Linux exige implementar su equivalente; el código deja ese punto preparado, pero sin implementar.
+El cliente trabaja en un Mac con Apple Silicon, que acelera AES por hardware. Cada bloque lleva su nonce de 12 bytes y su etiqueta de 16: si alguien altera un solo byte, la app lo detecta en vez de leer basura.
+</details>
 
-### AES-256-GCM y no ChaCha20-Poly1305
+<details>
+<summary><b>Pasar a una base cifrada sin arriesgar los datos</b></summary>
+<br>
 
-El cliente trabaja en un Mac con Apple Silicon, donde AES tiene aceleración por hardware. Cada bloque cifrado lleva su nonce de 12 bytes y su etiqueta de autenticación de 16: si alguien altera un solo byte, la app lo detecta en vez de leer basura.
+Las instalaciones que venían de una versión sin cifrar se migran solas. La app reconoce el formato por la cabecera del archivo, respalda la base original, exporta una copia cifrada y solo al final la reemplaza con un cambio de nombre atómico. Si algo falla a mitad de camino, la original sigue intacta.
+</details>
 
-### La base de datos, cifrada con SQLCipher y migrada sin riesgo
+<details>
+<summary><b>Los títulos escaneados también van cifrados</b></summary>
+<br>
 
-Las instalaciones nuevas crean la base ya cifrada. Las que venían de una versión sin cifrar se migran solas: la app reconoce el formato leyendo la cabecera, sin intentar abrirla; respalda la base original, exporta una copia cifrada y solo al final la reemplaza con un cambio de nombre atómico. Si algo falla a mitad, la base original sigue intacta, y el respaldo temporal se borra solo después de un periodo de gracia.
+Cifrar solo la base dejaba en claro los títulos de propiedad y los avalúos, que es justo lo que más expone en un disco extraviado. Cada adjunto se cifra con su propia subclave, y los que ya existían se migraron una sola vez.
+</details>
 
-### Los adjuntos, también cifrados
+<details>
+<summary><b>Un respaldo para el peor día: perder el Mac y el Llavero a la vez</b></summary>
+<br>
 
-Cifrar solo la base dejaba una asimetría: los títulos de propiedad y los avalúos escaneados seguían en claro en el disco. Para un cliente con un patrimonio alto, ese título en un disco de respaldo extraviado es justo lo que más expone. Hoy cada adjunto se cifra con su subclave, y los que ya existían se migraron una sola vez.
+El respaldo `.vlt` se abre en cualquier Mac con una frase de paso. Argon2id la convierte en clave usando 256 MB de memoria por intento, cerca de un segundo: nada para quien la sabe y carísimo para quien quiera adivinarla.
 
-### El peor caso: perder el Mac y el Llavero a la vez
+El coste es que esa frase no se puede recuperar. Es el precio de que nadie más pueda abrirlo.
+</details>
 
-Si el cliente pierde el equipo **y** el Llavero de iCloud no logra restaurar la clave —un bloqueo de la cuenta de Apple, una migración fallida—, los datos cifrados quedarían inútiles. Para ese caso existe un **respaldo portátil `.vlt`**, cifrado con una frase de paso que el cliente memoriza y que se restaura en cualquier Mac nuevo sin depender del Llavero original.
+<details>
+<summary><b>Precios de mercado con el plan gratuito de Finnhub</b></summary>
+<br>
 
-La frase se convierte en clave con **Argon2id, usando 256 MB de memoria por intento**, cerca de un segundo: imperceptible para quien la sabe y carísimo para quien intente adivinarla. Los parámetros están atados a la versión del formato, así que endurecerlos en el futuro no rompe los respaldos viejos.
+Son 60 consultas por minuto con 15 minutos de retraso, suficiente para quien invierte y no opera en el día. Una tarea en segundo plano recorre las posiciones cada 5 minutos, guarda el historial y pasa cada precio por el motor de alertas. Como ese plan no incluye índices, el patrimonio se compara contra SPY, el ETF que sigue al S&P 500.
+</details>
 
-*Coste:* la frase no se puede recuperar. Es el precio de que nadie más pueda abrir el respaldo.
+<details>
+<summary><b>Un lector por banco, escrito a la medida</b></summary>
+<br>
 
-### Datos de mercado dentro del plan gratuito
+El texto se saca dentro de la app con pdf.js o tesseract.js, y Rust lo interpreta con un lector para Banreservas, otro para BHD, otro para Popular y otro para Asociación Duarte. Las órdenes de Parval siguen un formato tan estable que su lector deja lleno cerca del 95 % del formulario.
 
-Las cotizaciones de EE.UU. vienen de Finnhub. Su plan gratuito da 60 consultas por minuto y precios con 15 minutos de retraso: suficiente para un inversionista, no para quien opera en el día, y eso encaja con el cliente. Una tarea en segundo plano (tokio) recorre las posiciones cada 5 minutos, guarda el historial y pasa cada precio por el **motor de alertas**, que avisa con una notificación nativa cuando se cruza un umbral. Si falta la clave de Finnhub, si el intervalo está apagado o si una consulta falla, la vuelta sigue sin romperse y el error queda registrado por símbolo.
+El coste es que cada lector depende del formato de su banco. Por eso cada uno tiene sus propias pruebas.
+</details>
 
-El plan gratuito no incluye índices como `^GSPC`, así que el patrimonio se compara contra **SPY**, el ETF que sigue al S&P 500 con un error menor al 0,05 %.
+## Calidad y límites
 
-### Leer documentos dominicanos sin mandarlos a ningún servicio
+- 287 pruebas en Rust, 96 de ellas sobre la criptografía, y 15 archivos de pruebas en la interfaz. Todas corren en cada cambio, junto con `cargo clippy` sin advertencias.
+- El instalador sirve para Apple Silicon e Intel, y las actualizaciones automáticas solo se aplican si su firma es válida.
+- Los precios de EE.UU. llegan con 15 minutos de retraso.
+- Si se pierden a la vez el Mac, el Llavero de iCloud y la frase del respaldo, los datos no se recuperan. Es deliberado.
 
-Los estados de cuenta llegan en PDF o como foto. El texto se extrae dentro de la app con tesseract.js o pdf.js, y Rust lo interpreta con un lector por banco —**Banreservas, BHD León, Banco Popular y Asociación Duarte**— que reconoce de qué banco es cada documento. Las órdenes de transacción de **Parval** siguen un formato tan estable que su lector deja lleno cerca del 95 % del formulario. En todos los casos el usuario revisa y confirma antes de guardar.
+## Mi parte y el código
 
-*Coste:* cada lector depende del formato de su banco; si el banco lo cambia, hay que ajustarlo. Por eso cada uno tiene sus propias pruebas.
+Soy su único desarrollador: el núcleo en Rust, la criptografía, la interfaz en React, los lectores de documentos y la cadena de publicación. El código es privado porque es de un cliente y trata información financiera; lo puedo mostrar en una entrevista o dar acceso de solo lectura.
 
-### Un esquema que crece sin romper instalaciones
-
-30 tablas y una cadena de migraciones versionada en `schema_version`: cada cambio de esquema es una migración nueva e idempotente, así que actualizar la app nunca exige tocar la base a mano.
-
-## Calidad y entrega
-
-- **287 pruebas en Rust** —96 de ellas sobre la criptografía— y 15 archivos de pruebas del frontend.
-- **CI en cada cambio:** `cargo clippy` sin advertencias permitidas, las pruebas de Rust y las del frontend.
-- **Releases desde GitHub Actions:** un `.dmg` universal (Apple Silicon e Intel) y **actualizaciones automáticas firmadas**: la app solo instala una versión nueva si su firma es válida.
-
-## Límites conocidos
-
-- La clave maestra depende del Llavero de macOS; otros sistemas necesitarían su propio almacén.
-- Precios de EE.UU. con 15 minutos de retraso y el S&P 500 seguido a través de SPY: los límites del plan gratuito de Finnhub.
-- Cada lector de banco está atado al formato actual de su estado de cuenta.
-- Si se pierden a la vez el Mac, el Llavero de iCloud y la frase del respaldo, los datos no se pueden recuperar. Es deliberado.
-
-## Funcionalidades
-
-- **Dashboard** patrimonial consolidado y comparado contra el S&P 500.
-- **Portafolio** con detalle por posición, en EE.UU. y en RD.
-- **Certificados, bonos y deudas**.
-- **Cuentas bancarias** con los movimientos importados de sus estados de cuenta.
-- **Bienes raíces** con sus documentos cifrados, y **fincas** con sus operaciones.
-- **Flujo de caja** e **inventario**.
-- **Alertas de precio** con notificaciones nativas.
-- **Multimoneda** (RD$ y US$) y exportación a Excel.
-
-## Capturas
-
-> _Capturas reales de la aplicación con **datos de demostración** y una marca genérica; no son cifras del cliente._
-
-| Dashboard patrimonial | Portafolio de inversiones |
-|:---:|:---:|
-| ![Dashboard](screenshots/dashboard.png) | ![Portafolio](screenshots/portafolio.png) |
-
-| Fincas / operaciones agrícolas | Bienes raíces |
-|:---:|:---:|
-| ![Fincas](screenshots/fincas.png) | ![Inmuebles](screenshots/inmuebles.png) |
-
-## Mi rol
-
-Único desarrollador: arquitectura, núcleo en Rust, criptografía, interfaz en React, lectores de documentos, integración con Finnhub y la cadena de releases. 316 commits desde abril de 2026.
-
----
-
-### Sobre el código fuente
-
-El código es **privado**: es software de un cliente con información financiera sensible. Disponible para revisión en una entrevista o con acceso de solo lectura bajo solicitud.
-
-### Contacto
-
-**Angelix Vásquez R.** · [GitHub](https://github.com/AngelixVrobles)
+[Angelix Vásquez R.](https://github.com/AngelixVrobles), desarrollador full-stack en República Dominicana.
